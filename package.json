@@ -1,0 +1,25 @@
+{
+  "name": "multi-courier-app",
+  "version": "1.0.0",
+  "description": "Multi-courier application",
+  "keywords": [],
+  "repository": {
+    "type": "git",
+    "url": "multi-courier-app"
+  },
+
+  "license": "MIT",
+  "author": "Rohan Verma",
+  "type": "JS",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

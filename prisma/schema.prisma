@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+
+enum ShipmentStatus {
+  CREATED
+  PICKED_UP
+  IN_TRANSIT
+  DELIVERED
+  CANCELLED
+  FAILED
+}
+
+enum BatchStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+model Order {
+  id                  String         @id @default(uuid())
+  orderId             String         @unique
+  courierPartner      String
+  courierOrderId      String?
+  awb                 String?
+  status              ShipmentStatus @default(CREATED)
+
+  requestPayload      Json?
+  responsePayload     Json?
+
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+
+  trackingHistory     TrackingHistory[]
+  batchItems          BatchOrder[]
+}
+
+model TrackingHistory {
+  id             String         @id @default(uuid())
+  orderId        String
+  status         ShipmentStatus
+  rawPayload     Json?
+  createdAt      DateTime       @default(now())
+
+  order          Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+  @@index([createdAt])
+}
+
+model Batch {
+  id          String      @id @default(uuid())
+  status      BatchStatus @default(PENDING)
+  total       Int
+  successful  Int         @default(0)
+  failed      Int         @default(0)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  orders      BatchOrder[]
+}
+
+model BatchOrder {
+  id          String   @id @default(uuid())
+  batchId     String
+  orderId     String
+  status      String
+  errorCode   String?
+  errorMessage String?
+
+  batch       Batch    @relation(fields: [batchId], references: [id], onDelete: Cascade)
+
+  order       Order?   @relation(fields: [orderId], references: [orderId])
+
+  @@unique([batchId, orderId])
+}

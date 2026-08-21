@@ -107,12 +107,12 @@ src/
 - `npm run prisma:migrate` — Run DB migrations
 - `npm test` — Run tests
 
-## Testing
+## Docker
 
-Run unit tests using [Jest](https://jestjs.io/):
+Run Docker command in terminal:
 
 ```bash
-npm test
+- `docker compose up --build`
 ```
 
 ## Environment Variables
